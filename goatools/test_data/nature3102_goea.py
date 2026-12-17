@@ -6,14 +6,14 @@ __author__ = "DV Klopfenstein"
 import os
 import pandas as pd
 
-from tests.utils import repofn
-
 from ..anno.genetogo_reader import Gene2GoReader
 from ..associations import dnld_ncbi_gene_file
 from ..base import get_godag
 from ..go_enrichment import GOEnrichmentStudy
 
 from .genes_NCBI_10090_ProteinCoding import GENEID2NT as GeneID2nt_mus
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def get_goea_results(keep_if=None):
@@ -73,7 +73,7 @@ def get_goeaobj(method, geneids_pop, taxid, nspc="BP"):
 
 def get_annotations(taxid, nspc="BP"):
     """Download annotations. Return dict of gene-to-GOs"""
-    fin_anno = repofn("gene2go")
+    fin_anno = os.path.join(REPO, "gene2go")
     dnld_ncbi_gene_file(fin_anno)
     objanno = Gene2GoReader(fin_anno, taxid=taxid)
     return objanno.get_id2gos(namespace=nspc)
